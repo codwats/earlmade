@@ -1,7 +1,7 @@
 ---
 title: The Console Commander
 description: I built a Commander deck that works like a game console, with Rukarumel as the console and kindred packages as swappable cartridges.
-status: inbox
+status: public
 shelf: Gaming
 tags: [mtg, prism]
 ---
