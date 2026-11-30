@@ -171,10 +171,10 @@ export default {
     url: "https://apps.apple.com/ca/app/panels-comic-reader/id1236567663",
     icon: appStoreIcon("Purple221/v4/c7/37/9e/c7379ef7-f702-5fab-2ba0-1fa47ee2b4c3/AppIcon-0-0-1x_U007epad-0-0-0-1-0-0-85-220.png"),
   },
-  // TODO: couldn't find "Kobalt". Add its url (and an icon if it has one).
   kobalt: {
     name: "Kobalt",
-    url: "",
+    by: "Nico Verbruggen",
+    url: "https://kobalt.nicoverbruggen.be",
     glyph: "book-open",
   },
   "steam-link": {
@@ -267,6 +267,18 @@ export default {
     by: "Rian Johnson",
     url: "https://www.netflix.com/title/81458424",
     glyph: "film",
+  },
+  "project-hail-mary": {
+    name: "Project Hail Mary",
+    by: "Phil Lord & Christopher Miller",
+    url: "https://www.imdb.com/title/tt12042730/",
+    glyph: "film",
+  },
+  "the-diplomat-4": {
+    name: "The Diplomat, season 4",
+    by: "Netflix",
+    url: "https://www.netflix.com/tudum/articles/the-diplomat-season-4-release-date-photos-news",
+    glyph: "tv",
   },
   "andor-2": {
     name: "Andor, season 2",

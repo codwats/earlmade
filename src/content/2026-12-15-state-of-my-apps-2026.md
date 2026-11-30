@@ -14,7 +14,9 @@ tags: [apps, annual-review]
   Lines marked ✏️ are prompts for you. They're Nunjucks comments, so they never
   reach the page. Delete each one when you've dealt with it.
 #}
-{# ✏️ A line or two on the year: what changed most, and why. #}
+{# ✏️ Draft intro, written from your notes. Edit or delete. #}
+This was a year of letting go. I dropped Motion, stopped time tracking, and cancelled a subscription I wasn't using. A couple of the gaps are now on my list to vibe-code myself.
+
 What changed since [last year](/writing/state-of-my-apps-2025/), sorted by what the apps are for. My [Upgradies](https://upgradies.com/category/best-ios-app) picks are at the end.
 
 ## Productivity
@@ -62,11 +64,11 @@ Switched to OmniWM.
 {% endpick %}
 
 {% pick "omniwm", "new" %}
-{# ✏️ Why OmniWM over AeroSpace? #}
+It just works out of the box, with no config. Its opinionated defaults are basically what I'd set anyway. The only change I made was moving window navigation to `hjkl`.
 {% endpick %}
 
-{% pick "sketchybar", "same" %}
-{# ✏️ Still running SketchyBar with OmniWM? #}
+{% pick "sketchybar", "dropped" %}
+No more SketchyBar. OmniWM added its own clean default bar.
 {% endpick %}
 
 ## Communications and team
@@ -92,12 +94,10 @@ Now with Word-Smith.
 {% endpick %}
 
 {% pick "word-smith", "new" %}
-{# ✏️ What does Word-Smith add? #}
+It makes writing scripts, blog posts and anything else really nice to do in Obsidian, instead of jumping between tools.
 {% endpick %}
 
-{% pick "neovim", "dropped" %}
-{# ✏️ Neovim isn't in your notes this year. Confirm it's gone, or delete this card. #}
-{% endpick %}
+{% pick "neovim", "dropped" %}{% endpick %}
 
 ### AI
 
@@ -113,9 +113,7 @@ For stills.
 For video.
 {% endpick %}
 
-{% pick "indigo", "dropped" %}
-{# ✏️ Project Indigo isn't in your notes this year. Why did it go? #}
-{% endpick %}
+{% pick "indigo", "dropped" %}{% endpick %}
 
 ## Entertainment
 
@@ -149,7 +147,6 @@ For manga.
 
 {% pick "kobalt", "new" %}
 For e-readers.
-{# ✏️ I couldn't find Kobalt. Add its link in src/_data/picks.js. #}
 {% endpick %}
 
 ### Gaming
@@ -166,9 +163,7 @@ On the Apple TV.
 Sequencing and sample playing.
 {% endpick %}
 
-{% pick "chordbutter", "dropped" %}
-{# ✏️ ChordButter isn't in your notes this year. Confirm it's gone, or delete this card. #}
-{% endpick %}
+{% pick "chordbutter", "dropped" %}{% endpick %}
 
 ## Health
 
@@ -178,9 +173,8 @@ Sleep, food, fitness, stress and strain tracking.
 
 {% pick "fitness-plus", "same" %}{% endpick %}
 
-{% pick "one-deep-breath", "same" %}
-The best breathwork app I've tried.
-{# ✏️ Your note had "(aoo)" here. Did you mean something? #}
+{% pick "one-deep-breath", "changed" %}
+Still the best breathwork app I've tried, and I still like it. I just don't use it as often as I should, and their Watch app feels half-baked, like a beta. I'm going to vibe-code my own at some point.
 {% endpick %}
 
 {% pick "endel", "same" %}
@@ -199,8 +193,7 @@ I didn't use it as much as I wanted, so I cancelled the subscription.
 
 ### Best Mac app
 
-{# ✏️ Still Motion, even though you dropped it? #}
-{% pick "motion" %}{% endpick %}
+{% pick "omniwm" %}{% endpick %}
 
 ### Favourite game
 
@@ -212,13 +205,11 @@ It's one of these two:
 
 ### Favourite movie
 
-{# ✏️ Same as last year's pick. Update it, or say why it's still the one. #}
-{% pick "wake-up-dead-man" %}{% endpick %}
+{% pick "project-hail-mary" %}{% endpick %}
 
 ### Favourite show
 
-{# ✏️ Same as last year's pick. Update it, or say why it's still the one. #}
-{% pick "andor-2" %}{% endpick %}
+{% pick "the-diplomat-4" %}{% endpick %}
 
 ### Favourite non-fiction book I read this year
 
