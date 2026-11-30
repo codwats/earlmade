@@ -15,3 +15,4 @@ Glossary for earlmade. Use these words in code, issues and docs.
 - **Stream**: the home page's newest-first list of items, grouped by day.
 - **Library**: `/library/`, the one page for finding any public item by search, kind, shelf or tag.
 - **Start here**: items marked `startHere: true`, listed on the home page.
+- **Pick**: one app, game, book, show or podcast in a post, drawn by `{% pick %}` from `src/_data/picks.js`. Used by the yearly "State of my apps" posts.

@@ -1,6 +1,7 @@
 import { IdAttributePlugin } from "@11ty/eleventy";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
 import { posix } from "node:path";
+import picks from "./src/_data/picks.js";
 
 // Every item (post, note or link) is one Markdown file in src/content/.
 // Only items with `status: public` are built or listed. See CONTEXT.md.
@@ -172,6 +173,46 @@ export default function (eleventyConfig) {
       "</wa-callout>",
     ].join("\n");
   });
+
+  eleventyConfig.addPairedShortcode("pick", renderPick);
+}
+
+
+// {% pick "bevel", "new" %}Why I use it.{% endpick %} → one app, game, book or
+// show from src/_data/picks.js, drawn the same way in every post: icon, name
+// (linked), maker, an optional "since last year" badge, and the comment.
+const PICK_STATUS = {
+  new: { variant: "success", appearance: "filled-outlined", label: "New" },
+  same: { variant: "neutral", appearance: "outlined", label: "No change" },
+  changed: { variant: "brand", appearance: "filled-outlined", label: "Changed" },
+  dropped: { variant: "danger", appearance: "filled-outlined", label: "Dropped" },
+};
+const escapeHtml = (s = "") =>
+  String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+function renderPick(content, key, status) {
+  const p = picks[key];
+  if (!p) throw new Error(`[earlmade] Unknown pick "${key}" in ${this.page?.inputPath}; add it to src/_data/picks.js`);
+  if (status && !PICK_STATUS[status])
+    throw new Error(`[earlmade] Unknown pick status "${status}" in ${this.page?.inputPath}; use one of ${Object.keys(PICK_STATUS).join(", ")}`);
+  const icon = p.icon
+    ? `<img src="${escapeHtml(p.icon)}" alt="" width="256" height="256" sizes="3.5rem" eleventy:widths="128,256" eleventy:optional="placeholder">`
+    : `<wa-icon name="${escapeHtml(p.glyph ?? "cube")}"${p.brand ? ' family="brands"' : ""}></wa-icon>`;
+  const name = p.url ? `<a class="pick-name" href="${escapeHtml(p.url)}">${escapeHtml(p.name)}</a>` : `<span class="pick-name">${escapeHtml(p.name)}</span>`;
+  const s = PICK_STATUS[status];
+  const badge = s ? ` <wa-badge variant="${s.variant}" appearance="${s.appearance}" class="pick-status">${s.label}</wa-badge>` : "";
+  const by = p.by ? ` <span class="pick-by">${escapeHtml(p.by)}</span>` : "";
+  const body = content.trim();
+  // As with callouts, the blank lines let Markdown in the comment render as Markdown.
+  return [
+    `<div class="pick${p.icon ? "" : " pick-glyph"}"${status ? ` data-status="${status}"` : ""}>`,
+    `<div class="pick-icon" aria-hidden="true">${icon}</div>`,
+    `<div class="pick-body">`,
+    `<p class="pick-head">${name}${by}${badge}</p>`,
+    ...(body ? ["", body, ""] : []),
+    "</div>",
+    "</div>",
+  ].join("\n");
 }
 
 export const config = {

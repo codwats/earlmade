@@ -52,6 +52,17 @@ The build also warns if the same URL is saved twice.
 {% callout "support" %}…{% endcallout %}
 ```
 
+### Picks in posts
+
+For the yearly "State of my apps" posts. Each app, game, book or show lives once in `src/_data/picks.js` (name, link, maker, App Store icon or a Font Awesome glyph), so it looks the same every year:
+
+```njk
+{% pick "bevel" %}Why I use it. Markdown works here.{% endpick %}
+{% pick "motion", "dropped" %}What changed since last year.{% endpick %}
+```
+
+The second word is optional: `new`, `same`, `changed` or `dropped`. It adds a badge, and `dropped` greys out the icon. An unknown key or status fails the build.
+
 ## Finding things
 
 `/library/` lists every public item as plain HTML, so it works without JavaScript. `src/assets/library.js` adds live search, kind tabs, shelf chips with counts, the active filters, a "clear all" button and sorting. Filters are kept in the URL (`/library/?shelf=Fonts&q=mono`), so tags and shelves anywhere on the site link straight into a filtered view. Press `/` to jump to the search field.

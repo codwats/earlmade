@@ -636,6 +636,67 @@ wa-button .count {
   margin: 0;
 }
 
+/* Picks: one app, game, book or show in a "State of my apps" post. See {% pick %}. */
+.prose .pick {
+  display: grid;
+  grid-template-columns: 3.5rem 1fr;
+  gap: var(--wa-space-m);
+  align-items: start;
+  margin-block: var(--wa-space-l);
+}
+.prose h3 + .pick {
+  margin-block-start: var(--wa-space-m);
+}
+.pick-icon {
+  inline-size: 3.5rem;
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 22.5%; /* the App Store's icon shape, so every icon matches */
+  box-shadow: inset 0 0 0 var(--wa-border-width-s) var(--wa-color-surface-border);
+  background: var(--wa-color-surface-lowered);
+}
+.pick-icon img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}
+.pick-glyph .pick-icon {
+  display: grid;
+  place-items: center;
+  font-size: var(--wa-font-size-xl);
+  color: var(--wa-color-brand-on-quiet);
+  background: var(--wa-color-brand-fill-quiet);
+}
+.pick-body > * {
+  margin-block: var(--wa-space-2xs) 0;
+}
+.pick-body > :first-child {
+  margin-block-start: 0;
+}
+.pick-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  column-gap: var(--wa-space-s);
+  row-gap: var(--wa-space-3xs);
+  min-block-size: 1.75rem; /* name lines up with the top half of the icon */
+}
+.pick-name {
+  font-weight: var(--wa-font-weight-semibold);
+}
+.pick-by {
+  font-size: var(--wa-font-size-xs);
+  color: var(--wa-color-text-quiet);
+}
+.pick-status {
+  align-self: center;
+}
+.pick[data-status="dropped"] .pick-icon {
+  filter: grayscale(1);
+  opacity: 0.6;
+}
+
 .toc {
   flex: 1 1 12rem;
   position: sticky;
