@@ -1,7 +1,7 @@
 ---
 title: State of my apps 2025
 description: The apps I actually used this year, sorted by what they're for, plus my Upgradies picks.
-status: inbox
+status: public
 tags: [apps, annual-review]
 ---
 The apps I actually used this year, sorted by what they're for. My [Upgradies](https://upgradies.com/category/best-ios-app) picks are at the end.
