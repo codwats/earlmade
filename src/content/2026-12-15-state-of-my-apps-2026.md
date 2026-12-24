@@ -1,18 +1,19 @@
 ---
 title: State of my apps 2026
 description: What I kept, what I dropped and what's new since last year, plus my Upgradies picks.
-status: inbox
+status: public
 tags: [apps, annual-review]
 ---
+
 {#
-  Draft. Started from your 2026 notes. Every card has a badge comparing it with last year:
-    {% pick "key", "new" %}      new this year
-    {% pick "key", "same" %}     no change
-    {% pick "key", "changed" %}  still here, used differently
-    {% pick "key", "dropped" %}  gone (the icon goes grey)
-  Leave the second word off for no badge. Apps live in src/_data/picks.js.
-  Lines marked ✏️ are prompts for you. They're Nunjucks comments, so they never
-  reach the page. Delete each one when you've dealt with it.
+Draft. Started from your 2026 notes. Every card has a badge comparing it with last year:
+{% pick "key", "new" %} new this year
+{% pick "key", "same" %} no change
+{% pick "key", "changed" %} still here, used differently
+{% pick "key", "dropped" %} gone (the icon goes grey)
+Leave the second word off for no badge. Apps live in src/\_data/picks.js.
+Lines marked ✏️ are prompts for you. They're Nunjucks comments, so they never
+reach the page. Delete each one when you've dealt with it.
 #}
 {# ✏️ Draft intro, written from your notes. Edit or delete. #}
 This was a year of letting go. I dropped Motion, stopped time tracking, and cancelled a subscription I wasn't using. A couple of the gaps are now on my list to vibe-code myself.
@@ -76,7 +77,7 @@ No more SketchyBar. OmniWM added its own clean default bar.
 ### Email
 
 {% pick "outlook", "same" %}
-Work email.
+Work email. No change still only out of necessity.
 {% endpick %}
 
 ### Messaging
@@ -90,7 +91,7 @@ The other 365 apps at work.
 ### Writing
 
 {% pick "obsidian", "changed" %}
-Now with Word-Smith.
+Now with Word-Smith plugin.
 {% endpick %}
 
 {% pick "word-smith", "new" %}
@@ -160,7 +161,7 @@ On the Apple TV.
 ### Music production
 
 {% pick "koala", "same" %}
-Sequencing and sample playing.
+Sequencing and sample playing. Didn't use as much, I'd love to spend more of 2027 in here rather than doomscrolling.
 {% endpick %}
 
 {% pick "chordbutter", "dropped" %}{% endpick %}
@@ -189,11 +190,13 @@ I didn't use it as much as I wanted, so I cancelled the subscription.
 
 ### Best iOS app
 
-{% pick "bevel" %}{% endpick %}
+{% pick "rex-ios" %}{% endpick %}
 
 ### Best Mac app
 
-{% pick "omniwm" %}{% endpick %}
+{% pick "rex" %}
+Got in on the beta early and no app has changed my workflow as much as this has, i will follow up with a post on this in the new year.
+{% endpick %}
 
 ### Favourite game
 

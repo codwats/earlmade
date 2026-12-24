@@ -83,6 +83,18 @@ export default {
     url: "https://github.com/BarutSRB/OmniWM",
     glyph: "table-columns",
   },
+  rex: {
+    name: "Rex",
+    by: "Superlogical",
+    url: "https://www.superlogical.com/rex",
+    icon: appStoreIcon("Purple211/v4/58/27/5a/58275a11-eb4d-327a-39cc-a5d73c1d0dd4/App_Icon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png"),
+  },
+  "rex-ios": {
+    name: "Rex",
+    by: "Superlogical",
+    url: "https://apps.apple.com/ca/app/rex-by-superlogical/id6813649254",
+    icon: appStoreIcon("Purple211/v4/58/27/5a/58275a11-eb4d-327a-39cc-a5d73c1d0dd4/App_Icon-0-0-1x_U007epad-0-0-0-1-0-0-sRGB-0-85-220.png"),
+  },
 
   // --- Communications -------------------------------------------------------
   outlook: {
@@ -373,5 +385,13 @@ export default {
     by: "Mark Rosewater",
     url: "https://podcasts.apple.com/ca/podcast/magic-the-gathering-drive-to-work-podcast/id580709168",
     glyph: "podcast",
+  },
+
+  // --- Music ----------------------------------------------------------------
+  "even-in-arcadia": {
+    name: "Even In Arcadia",
+    by: "Sleep Token",
+    url: "https://music.apple.com/ca/album/even-in-arcadia/1800532611",
+    glyph: "music",
   },
 };

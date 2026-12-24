@@ -4,6 +4,7 @@ description: The apps I actually used this year, sorted by what they're for, plu
 status: public
 tags: [apps, annual-review]
 ---
+
 The apps I actually used this year, sorted by what they're for. My [Upgradies](https://upgradies.com/category/best-ios-app) picks are at the end.
 
 ## Productivity
@@ -11,7 +12,7 @@ The apps I actually used this year, sorted by what they're for. My [Upgradies](h
 ### To do
 
 {% pick "motion" %}
-Everything: work and personal.
+Everything: work and personal. I love that it auto-schedules and shuffles incomplete tasks.
 {% endpick %}
 
 {% pick "reminders" %}
@@ -55,13 +56,13 @@ The menu bar that goes with AeroSpace.
 ### Email
 
 {% pick "outlook" %}
-Work email.
+Work email. Only out of necessity.
 {% endpick %}
 
 ### Messaging
 
 {% pick "m365" %}
-The other 365 apps at work.
+The other 365 apps at work. Also only out of necessity.
 {% endpick %}
 
 ## Writing and research
@@ -194,20 +195,18 @@ Of books that actually came out this year, it's one of these two:
 
 {% pick "isles-of-the-emberdark" %}{% endpick %}
 
-### Favourite autism blogs
-
-{% pick "autistic-as-fxxk" %}{% endpick %}
-
-{% pick "complexity-edge" %}{% endpick %}
-
 ### Favourite podcasts
 
 #### Mental health
 
 {% pick "divergent-conversations" %}{% endpick %}
 
-{% pick "audhd-flourishing" %}{% endpick %}
-
 #### Faith
 
 {% pick "word-and-table" %}{% endpick %}
+
+### Favourite Music
+
+#### Top Album of the year
+
+{% pick "even-in-arcadia" %}{% endpick %}
