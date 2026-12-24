@@ -394,4 +394,16 @@ export default {
     url: "https://music.apple.com/ca/album/even-in-arcadia/1800532611",
     glyph: "music",
   },
+  "every-house-we-built": {
+    name: "Every House We Built",
+    by: "Exploring Birdsong",
+    url: "https://music.apple.com/ca/album/every-house-we-built/1883016218",
+    glyph: "music",
+  },
+  "kinda-hard": {
+    name: "Kinda Hard",
+    by: "Bilmuri",
+    url: "https://music.apple.com/ca/album/kinda-hard/1871578103",
+    glyph: "music",
+  },
 };

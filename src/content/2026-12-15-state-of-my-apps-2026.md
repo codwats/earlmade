@@ -235,3 +235,9 @@ It's one of these two:
 #### Faith
 
 {% pick "word-and-table" %}{% endpick %}
+
+### Favourite albums
+
+{% pick "every-house-we-built" %}{% endpick %}
+
+{% pick "kinda-hard" %}{% endpick %}
