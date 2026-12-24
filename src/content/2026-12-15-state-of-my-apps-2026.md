@@ -77,7 +77,7 @@ No more SketchyBar. OmniWM added its own clean default bar.
 ### Email
 
 {% pick "outlook", "same" %}
-Work email. No change still only out of necessity.
+Work email. No change, still only out of necessity.
 {% endpick %}
 
 ### Messaging
@@ -195,7 +195,7 @@ I didn't use it as much as I wanted, so I cancelled the subscription.
 ### Best Mac app
 
 {% pick "rex" %}
-Got in on the beta early and no app has changed my workflow as much as this has, i will follow up with a post on this in the new year.
+Got in on the beta early and no app has changed my workflow as much as this has. I will follow up with a post on this in the new year.
 {% endpick %}
 
 ### Favourite game
