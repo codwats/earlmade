@@ -431,12 +431,15 @@ wa-button .count {
   opacity: 0.5;
 }
 
-/* Movie, show and game covers are portrait. */
+/* Covers: portrait for movies, shows, games and books; square for albums and podcasts. */
 .entry-poster {
   aspect-ratio: 2 / 3;
 }
 .entry-link .entry-poster {
   max-width: 12rem;
+}
+.entry-poster.entry-square {
+  aspect-ratio: 1;
 }
 
 .entry-note-text {
@@ -676,7 +679,7 @@ wa-button .count {
   color: var(--wa-color-brand-on-quiet);
   background: var(--wa-color-brand-fill-quiet);
 }
-/* A movie, show or game cover: portrait, a little wider than an app icon. */
+/* A cover in a pick, a little wider than an app icon. */
 .prose .pick-cover {
   grid-template-columns: 5rem 1fr;
 }
@@ -684,6 +687,9 @@ wa-button .count {
   inline-size: 5rem;
   aspect-ratio: 2 / 3;
   border-radius: var(--wa-border-radius-m);
+}
+.pick-square .pick-icon {
+  aspect-ratio: 1;
 }
 .pick-body > * {
   margin-block: var(--wa-space-2xs) 0;

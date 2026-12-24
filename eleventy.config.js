@@ -67,7 +67,7 @@ export default function (eleventyConfig) {
       else seen.set(url, item.inputPath);
     }
     const items = all.filter(isPublic).sort(byNewest);
-    // Only public items, so nothing private is sent to TMDB or SteamGridDB.
+    // Only public items, so nothing private is sent to TMDB, SteamGridDB or Apple.
     await Promise.all(items.map(async (item) => (item.data.poster = await findPoster(item.data))));
     return items;
   });
@@ -205,7 +205,7 @@ async function renderPick(content, key, status) {
     throw new Error(`[earlmade] Unknown pick status "${status}" in ${this.page?.inputPath}; use one of ${Object.keys(PICK_STATUS).join(", ")}`);
   const cover = await findPoster(p);
   const icon = cover
-    ? `<img src="${escapeHtml(cover)}" alt="" width="600" height="900" sizes="5rem" eleventy:widths="160,320" eleventy:optional="placeholder">`
+    ? `<img src="${escapeHtml(cover.src)}" alt="" width="600" height="${cover.square ? 600 : 900}" sizes="5rem" eleventy:widths="160,320" eleventy:optional="placeholder">`
     : p.icon
     ? `<img src="${escapeHtml(p.icon)}" alt="" width="256" height="256" sizes="3.5rem" eleventy:widths="128,256" eleventy:optional="placeholder">`
     : `<wa-icon name="${escapeHtml(p.glyph ?? "cube")}"${p.brand ? ' family="brands"' : ""}></wa-icon>`;
@@ -216,7 +216,7 @@ async function renderPick(content, key, status) {
   const body = content.trim();
   // As with callouts, the blank lines let Markdown in the comment render as Markdown.
   return [
-    `<div class="pick${cover ? " pick-cover" : p.icon ? "" : " pick-glyph"}"${status ? ` data-status="${status}"` : ""}>`,
+    `<div class="pick${cover ? (cover.square ? " pick-cover pick-square" : " pick-cover") : p.icon ? "" : " pick-glyph"}"${status ? ` data-status="${status}"` : ""}>`,
     `<div class="pick-icon" aria-hidden="true">${icon}</div>`,
     `<div class="pick-body">`,
     `<p class="pick-head">${name}${by}${badge}</p>`,
