@@ -8,6 +8,8 @@
 //   downloads it and serves its own copy.
 // - glyph: a Font Awesome icon name, used when there's no `icon`.
 //   Add `brand: true` for a Font Awesome brands icon.
+// - movie, show or game: a title to fetch a portrait cover for, shown in place
+//   of the glyph (see scripts/poster.js). Keep the glyph as the fallback.
 //
 // To add one, find it on the App Store and copy its icon address, or give it a glyph.
 
@@ -236,29 +238,34 @@ export default {
     by: "Sandfall Interactive",
     url: "https://www.expedition33.com",
     glyph: "gamepad",
+    game: "Clair Obscur: Expedition 33",
   },
   satisfactory: {
     name: "Satisfactory",
     by: "Coffee Stain Studios",
     url: "https://www.satisfactorygame.com",
     glyph: "gamepad",
+    game: "Satisfactory",
   },
   bg3: {
     name: "Baldur's Gate 3",
     by: "Larian Studios",
     url: "https://baldursgate3.game",
     glyph: "gamepad",
+    game: "Baldur's Gate III",
   },
   "big-walk": {
     name: "Big Walk",
     by: "House House",
     url: "https://bigwalk.game",
     glyph: "gamepad",
+    game: "Big Walk",
   },
   "esoteric-ebb": {
     name: "Esoteric Ebb",
     url: "https://esotericebb.com",
     glyph: "gamepad",
+    game: "Esoteric Ebb",
   },
 
   // --- Screen ---------------------------------------------------------------
@@ -267,23 +274,27 @@ export default {
     by: "Rian Johnson",
     url: "https://www.netflix.com/title/81458424",
     glyph: "film",
+    movie: "Wake Up Dead Man",
   },
   "project-hail-mary": {
     name: "Project Hail Mary",
     by: "Phil Lord & Christopher Miller",
     url: "https://www.imdb.com/title/tt12042730/",
     glyph: "film",
+    movie: "Project Hail Mary (2026)",
   },
   "the-diplomat-4": {
     name: "The Diplomat, season 4",
     by: "Netflix",
     url: "https://www.netflix.com/tudum/articles/the-diplomat-season-4-release-date-photos-news",
     glyph: "tv",
+    show: "The Diplomat (2023)",
   },
   "andor-2": {
     name: "Andor, season 2",
     url: "https://en.wikipedia.org/wiki/Andor_(TV_series)",
     glyph: "tv",
+    show: "Andor",
   },
 
   // --- Books ----------------------------------------------------------------

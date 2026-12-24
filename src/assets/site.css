@@ -431,6 +431,14 @@ wa-button .count {
   opacity: 0.5;
 }
 
+/* Movie, show and game covers are portrait. */
+.entry-poster {
+  aspect-ratio: 2 / 3;
+}
+.entry-link .entry-poster {
+  max-width: 12rem;
+}
+
 .entry-note-text {
   font-size: var(--wa-font-size-l);
   max-width: 46ch;
@@ -667,6 +675,15 @@ wa-button .count {
   font-size: var(--wa-font-size-xl);
   color: var(--wa-color-brand-on-quiet);
   background: var(--wa-color-brand-fill-quiet);
+}
+/* A movie, show or game cover: portrait, a little wider than an app icon. */
+.prose .pick-cover {
+  grid-template-columns: 5rem 1fr;
+}
+.pick-cover .pick-icon {
+  inline-size: 5rem;
+  aspect-ratio: 2 / 3;
+  border-radius: var(--wa-border-radius-m);
 }
 .pick-body > * {
   margin-block: var(--wa-space-2xs) 0;

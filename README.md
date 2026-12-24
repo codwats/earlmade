@@ -63,6 +63,22 @@ For the yearly "State of my apps" posts. Each app, game, book or show lives once
 
 The second word is optional: `new`, `same`, `changed` or `dropped`. It adds a badge, and `dropped` greys out the icon. An unknown key or status fails the build.
 
+### Movie, show and game covers
+
+Add one of these to a link to give it a portrait cover instead of the page's image:
+
+```yaml
+movie: Dune (2021)   # TMDB. The year is optional.
+show: Severance      # TMDB
+game: Esoteric Ebb   # SteamGridDB, year optional
+```
+
+Put quotes around a title with a colon in it (`game: "Clair Obscur: Expedition 33"`), or the build fails.
+
+The same keys work on an entry in `src/_data/picks.js`, so picks in posts get covers too.
+
+The build needs `TMDB_TOKEN` (the "API Read Access Token") and `STEAMGRIDDB_API_KEY`, in `.env` locally and as build variables on the deploy. Without them, or if nothing matches, the link looks as it did before and the build warns.
+
 ## Finding things
 
 `/library/` lists every public item as plain HTML, so it works without JavaScript. `src/assets/library.js` adds live search, kind tabs, shelf chips with counts, the active filters, a "clear all" button and sorting. Filters are kept in the URL (`/library/?shelf=Fonts&q=mono`), so tags and shelves anywhere on the site link straight into a filtered view. Press `/` to jump to the search field.

@@ -1,6 +1,8 @@
 import { IdAttributePlugin } from "@11ty/eleventy";
 import { eleventyImageTransformPlugin } from "@11ty/eleventy-img";
+import { existsSync } from "node:fs";
 import { posix } from "node:path";
+import { findPoster } from "./scripts/poster.js";
 import picks from "./src/_data/picks.js";
 
 // Every item (post, note or link) is one Markdown file in src/content/.
@@ -12,6 +14,9 @@ const byNewest = (a, b) => b.date - a.date;
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
 const DAYS = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+// Local API keys (see README). The deploy sets them as build variables.
+if (existsSync(".env")) process.loadEnvFile();
 
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({
@@ -47,7 +52,7 @@ export default function (eleventyConfig) {
 
   // --- Collections ----------------------------------------------------------
 
-  eleventyConfig.addCollection("items", (api) => {
+  eleventyConfig.addCollection("items", async (api) => {
     const all = api.getFilteredByGlob(CONTENT_GLOB);
     // Hand-kept lists drift into duplicates; flag them at build time.
     // An item on a shelf missing from site.shelves gets no shelf filter, so warn too.
@@ -61,7 +66,10 @@ export default function (eleventyConfig) {
       if (seen.has(url)) console.warn(`[earlmade] Same URL saved twice: ${seen.get(url)} and ${item.inputPath}`);
       else seen.set(url, item.inputPath);
     }
-    return all.filter(isPublic).sort(byNewest);
+    const items = all.filter(isPublic).sort(byNewest);
+    // Only public items, so nothing private is sent to TMDB or SteamGridDB.
+    await Promise.all(items.map(async (item) => (item.data.poster = await findPoster(item.data))));
+    return items;
   });
 
   eleventyConfig.addCollection("posts", (api) =>
@@ -190,12 +198,15 @@ const PICK_STATUS = {
 const escapeHtml = (s = "") =>
   String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
 
-function renderPick(content, key, status) {
+async function renderPick(content, key, status) {
   const p = picks[key];
   if (!p) throw new Error(`[earlmade] Unknown pick "${key}" in ${this.page?.inputPath}; add it to src/_data/picks.js`);
   if (status && !PICK_STATUS[status])
     throw new Error(`[earlmade] Unknown pick status "${status}" in ${this.page?.inputPath}; use one of ${Object.keys(PICK_STATUS).join(", ")}`);
-  const icon = p.icon
+  const cover = await findPoster(p);
+  const icon = cover
+    ? `<img src="${escapeHtml(cover)}" alt="" width="600" height="900" sizes="5rem" eleventy:widths="160,320" eleventy:optional="placeholder">`
+    : p.icon
     ? `<img src="${escapeHtml(p.icon)}" alt="" width="256" height="256" sizes="3.5rem" eleventy:widths="128,256" eleventy:optional="placeholder">`
     : `<wa-icon name="${escapeHtml(p.glyph ?? "cube")}"${p.brand ? ' family="brands"' : ""}></wa-icon>`;
   const name = p.url ? `<a class="pick-name" href="${escapeHtml(p.url)}">${escapeHtml(p.name)}</a>` : `<span class="pick-name">${escapeHtml(p.name)}</span>`;
@@ -205,7 +216,7 @@ function renderPick(content, key, status) {
   const body = content.trim();
   // As with callouts, the blank lines let Markdown in the comment render as Markdown.
   return [
-    `<div class="pick${p.icon ? "" : " pick-glyph"}"${status ? ` data-status="${status}"` : ""}>`,
+    `<div class="pick${cover ? " pick-cover" : p.icon ? "" : " pick-glyph"}"${status ? ` data-status="${status}"` : ""}>`,
     `<div class="pick-icon" aria-hidden="true">${icon}</div>`,
     `<div class="pick-body">`,
     `<p class="pick-head">${name}${by}${badge}</p>`,
