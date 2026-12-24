@@ -10,6 +10,8 @@
 //   Add `brand: true` for a Font Awesome brands icon.
 // - movie, show or game: a title to fetch a portrait cover for, shown in place
 //   of the glyph (see scripts/poster.js). Keep the glyph as the fallback.
+//   `book`, `album` and `podcast` work too, and an Apple Books, Music or
+//   Podcasts `url` gets its cover with none of these.
 //
 // To add one, find it on the App Store and copy its icon address, or give it a glyph.
 

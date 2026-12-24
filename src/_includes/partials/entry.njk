@@ -18,15 +18,15 @@
 {#- A link's thumbnail, on the home stream and in the library.
     The Image transform downloads (or, for a file next to the item, reads),
     optimises and self-hosts `image:`. A `poster`
-    (a movie, show or game cover, see scripts/poster.js) wins over it. If that
+    (a movie, show, game, book, album or podcast cover, see scripts/poster.js) wins over it. If that
     fails, a transparent placeholder keeps the slot and the build going.
     With no image, the label tiles at 45° like brickwork: an inline SVG, so it
     takes the page font and colour tokens. Maple Mono is 0.6em wide per character. -#}
 {% macro thumb(item) %}
 {%- set d = item.data -%}
-<div class="entry-thumb{{ ' entry-poster' if d.poster }}">
+<div class="entry-thumb{{ ' entry-poster' if d.poster }}{{ ' entry-square' if d.poster.square }}">
   {%- if d.poster %}
-  <img src="{{ d.poster }}" alt="" width="600" height="900" eleventy:optional="placeholder">
+  <img src="{{ d.poster.src }}" alt="" width="600" height="{{ 600 if d.poster.square else 900 }}" eleventy:optional="placeholder">
   {%- elif d.image %}
   <img src="{{ d.image | itemImage(item.page.inputPath) }}" alt="" width="1200" height="630" eleventy:optional="placeholder">
   {%- else %}
