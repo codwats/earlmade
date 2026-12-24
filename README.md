@@ -70,8 +70,10 @@ Add one of these to a link to give it a portrait cover instead of the page's ima
 ```yaml
 movie: Dune (2021)   # TMDB. The year is optional.
 show: Severance      # TMDB
-game: Esoteric Ebb   # SteamGridDB
+game: Esoteric Ebb   # SteamGridDB, year optional
 ```
+
+Put quotes around a title with a colon in it (`game: "Clair Obscur: Expedition 33"`), or the build fails.
 
 The same keys work on an entry in `src/_data/picks.js`, so picks in posts get covers too.
 

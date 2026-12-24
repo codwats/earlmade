@@ -10,8 +10,11 @@ async function getJson(url, token) {
   return res.json();
 }
 
+// "Prey (2017)" -> ["Prey", "2017"]
+const splitYear = (name) => name.match(/^(.*?)(?:\s*\((\d{4})\))?$/).slice(1);
+
 async function tmdb(type, yearParam, name) {
-  const [, query, year] = name.match(/^(.*?)(?:\s*\((\d{4})\))?$/);
+  const [query, year] = splitYear(name);
   const url = `${TMDB}/${type}?${new URLSearchParams({ query, ...(year && { [yearParam]: year }) })}`;
   const hit = (await getJson(url, process.env.TMDB_TOKEN)).results.find((r) => r.poster_path);
   return hit && `https://image.tmdb.org/t/p/w780${hit.poster_path}`;
@@ -21,9 +24,13 @@ const plain = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 
 async function steamGrid(name) {
   const token = process.env.STEAMGRIDDB_API_KEY;
-  const hits = (await getJson(`${SGDB}/search/autocomplete/${encodeURIComponent(name)}`, token)).data;
+  const [query, year] = splitYear(name);
+  const hits = (await getJson(`${SGDB}/search/autocomplete/${encodeURIComponent(query)}`, token)).data;
   // An add-on or toolkit can rank above the game itself, so an exact title wins.
-  const game = hits.find((hit) => plain(hit.name) === plain(name)) ?? hits[0];
+  // release_date is in seconds.
+  const ofYear = year ? hits.filter((hit) => new Date(hit.release_date * 1000).getUTCFullYear() === Number(year)) : [];
+  const pool = ofYear.length ? ofYear : hits;
+  const game = pool.find((hit) => plain(hit.name) === plain(query)) ?? pool[0];
   if (!game) return;
   const grids = await getJson(`${SGDB}/grids/game/${game.id}?dimensions=600x900&types=static&nsfw=false&humor=false`, token);
   return grids.data[0]?.url;
@@ -50,6 +57,11 @@ export async function findPoster(data) {
   if (!found.has(id)) {
     try {
       const url = await search(name);
+      // A cover that won't download would leave a blank box in place of the old thumbnail.
+      if (url) {
+        const res = await fetch(url, { method: "HEAD", signal: AbortSignal.timeout(5000) });
+        if (!res.ok) throw new Error(`${res.status} for the cover image`);
+      }
       if (!url) console.warn(`[earlmade] No cover found for "${id}"`);
       found.set(id, url);
     } catch (error) {
