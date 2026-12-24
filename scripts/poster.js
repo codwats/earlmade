@@ -17,9 +17,13 @@ async function tmdb(type, yearParam, name) {
   return hit && `https://image.tmdb.org/t/p/w780${hit.poster_path}`;
 }
 
+const plain = (title) => title.toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+
 async function steamGrid(name) {
   const token = process.env.STEAMGRIDDB_API_KEY;
-  const game = (await getJson(`${SGDB}/search/autocomplete/${encodeURIComponent(name)}`, token)).data[0];
+  const hits = (await getJson(`${SGDB}/search/autocomplete/${encodeURIComponent(name)}`, token)).data;
+  // An add-on or toolkit can rank above the game itself, so an exact title wins.
+  const game = hits.find((hit) => plain(hit.name) === plain(name)) ?? hits[0];
   if (!game) return;
   const grids = await getJson(`${SGDB}/grids/game/${game.id}?dimensions=600x900&types=static&nsfw=false&humor=false`, token);
   return grids.data[0]?.url;

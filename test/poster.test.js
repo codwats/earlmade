@@ -11,7 +11,7 @@ test("findPoster asks the right service and never throws", async (t) => {
   t.mock.method(globalThis, "fetch", async (url) => {
     asked.push(url);
     if (url.includes("Broken")) return new Response("", { status: 500 });
-    if (url.includes("/autocomplete/")) return Response.json({ data: [{ id: 7 }] });
+    if (url.includes("/autocomplete/")) return Response.json({ data: [{ id: 8, name: "Esoteric Ebb Toolkit" }, { id: 7, name: "Esoteric Ebb" }] });
     if (url.includes("/grids/")) return Response.json({ data: [{ url: "https://sgdb.test/7.png" }] });
     return Response.json({ results: [{ poster_path: null }, { poster_path: "/p.jpg" }] });
   });
@@ -21,6 +21,7 @@ test("findPoster asks the right service and never throws", async (t) => {
   assert.equal(await findPoster({ show: "Severance" }), "https://image.tmdb.org/t/p/w780/p.jpg");
   assert.match(asked[1], /search\/tv\?query=Severance$/);
   assert.equal(await findPoster({ game: "Esoteric Ebb" }), "https://sgdb.test/7.png");
+  assert.match(asked.at(-1), /grids\/game\/7\?/);
   assert.equal(await findPoster({ game: "Broken" }), undefined);
   assert.equal(await findPoster({ url: "https://example.com" }), undefined);
   delete process.env.TMDB_TOKEN;

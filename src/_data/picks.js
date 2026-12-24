@@ -252,7 +252,7 @@ export default {
     by: "Larian Studios",
     url: "https://baldursgate3.game",
     glyph: "gamepad",
-    game: "Baldur's Gate 3",
+    game: "Baldur's Gate III",
   },
   "big-walk": {
     name: "Big Walk",
